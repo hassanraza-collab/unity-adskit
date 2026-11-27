@@ -265,6 +265,12 @@ namespace NineDTech.AdsKit.Adjust
 
         // ------------------------------------------------------------------ events
 
+        void IAttributionProvider.TrackEvent(string eventToken, string label)
+        {
+            if (_settings == null) return; // not configured: nothing would ever flush the queue
+            WhenStarted(() => TrackEvent(eventToken, label));
+        }
+
         private void TrackEvent(string token, string name)
         {
             var e = new AdjustEvent(token);

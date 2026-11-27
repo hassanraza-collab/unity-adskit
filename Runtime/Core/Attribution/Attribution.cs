@@ -29,6 +29,8 @@ namespace NineDTech.AdsKit.Attribution
         string Name { get; }
         void Initialize(AttributionSettings settings);
         void TrackPurchase(AttributionPurchase purchase);
+        /// <summary>Sends a plain MMP event by token (queued until the SDK has started).</summary>
+        void TrackEvent(string eventToken, string label);
     }
 
     /// <summary>
@@ -72,6 +74,16 @@ namespace NineDTech.AdsKit.Attribution
         public static void TrackPurchase(AttributionPurchase purchase)
         {
             if (_initialized) _provider?.TrackPurchase(purchase);
+        }
+
+        /// <summary>
+        /// Sends an Adjust event straight to the MMP, with no analytics event (Firebase sees nothing). For game events
+        /// whose rules (once per player, counters) live in the game. <paramref name="label"/> is only used in logs.
+        /// </summary>
+        public static void TrackEvent(string eventToken, string label = null)
+        {
+            if (!_initialized || string.IsNullOrEmpty(eventToken)) return;
+            _provider?.TrackEvent(eventToken.Trim(), label ?? eventToken);
         }
     }
 }

@@ -3,6 +3,8 @@
 All notable changes to this package are documented here. Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+### Added
+- **`Attribution.TrackEvent(token, label)`.** Sends a plain Adjust event by token with no analytics event (queued until Adjust starts), for game-side rules such as once-per-player milestones and ad counters. `IAttributionProvider` gains `TrackEvent`.
 
 ## [0.7.1] - 2026-11-19
 ### Added
