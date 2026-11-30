@@ -16,6 +16,7 @@ namespace NineDTech.AdsKit.Editor
     {
         private const string PangleRepo = "https://artifact.bytedance.com/repository/pangle/";
         private const string MintegralRepo = "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea";
+        private const string ChartboostRepo = "https://cboost.jfrog.io/artifactory/chartboost-ads/";
 
         private struct Adapter
         {
@@ -25,6 +26,8 @@ namespace NineDTech.AdsKit.Editor
             public string Repo;     // extra Maven repository, if any
         }
 
+        // InMobi, DT Exchange (Fyber), Moloco, ironSource, Chartboost added 2026-11-30 at the newest versions that
+        // still sit on play-services-ads 25.4.0 (later AdMob adapters require 25.5.0).
         // ---- Version lock (verified 2026-10-14 against MAX 8.6.6 / applovin-sdk 13.6.4 and GMA Unity 11.5.0 / play-services-ads 25.4.0)
         private static readonly Adapter[] MaxAdapters =
         {
@@ -32,7 +35,12 @@ namespace NineDTech.AdsKit.Editor
             new Adapter { Folder = "ByteDance", Specs = new[] { "com.applovin.mediation:bytedance-adapter:[8.3.0.3.0]" }, Repo = PangleRepo },
             new Adapter { Folder = "Mintegral", Specs = new[] { "com.applovin.mediation:mintegral-adapter:[17.1.81.0]" }, Repo = MintegralRepo },
             new Adapter { Folder = "Vungle",    Specs = new[] { "com.applovin.mediation:vungle-adapter:[7.7.8.1]" } },
-            new Adapter { Folder = "UnityAds",  Specs = new[] { "com.applovin.mediation:unityads-adapter:[4.20.1.1]" } }
+            new Adapter { Folder = "UnityAds",  Specs = new[] { "com.applovin.mediation:unityads-adapter:[4.20.1.1]" } },
+            new Adapter { Folder = "InMobi",     Specs = new[] { "com.applovin.mediation:inmobi-adapter:[11.4.1.3]" } },
+            new Adapter { Folder = "Fyber",      Specs = new[] { "com.applovin.mediation:fyber-adapter:[8.4.7.0]" } },
+            new Adapter { Folder = "Moloco",     Specs = new[] { "com.applovin.mediation:moloco-adapter:[4.12.0.0]" } },
+            new Adapter { Folder = "IronSource", Specs = new[] { "com.applovin.mediation:ironsource-adapter:[9.6.0.0.1]" } },
+            new Adapter { Folder = "Chartboost", Specs = new[] { "com.applovin.mediation:chartboost-adapter:[9.14.1.1]" }, Repo = ChartboostRepo }
         };
 
         private static readonly Adapter[] AdMobAdapters =
@@ -41,7 +49,12 @@ namespace NineDTech.AdsKit.Editor
             new Adapter { Folder = "Pangle",          FileName = "PangleMediationDependencies.xml",          Specs = new[] { "com.google.ads.mediation:pangle:[8.3.0.3.0]" }, Repo = PangleRepo },
             new Adapter { Folder = "Mintegral",       FileName = "MintegralMediationDependencies.xml",       Specs = new[] { "com.google.ads.mediation:mintegral:[17.1.81.1]" }, Repo = MintegralRepo },
             new Adapter { Folder = "LiftoffMonetize", FileName = "LiftoffMonetizeMediationDependencies.xml", Specs = new[] { "com.google.ads.mediation:vungle:[7.7.8.1]" } },
-            new Adapter { Folder = "UnityAds",        FileName = "UnityAdsMediationDependencies.xml",        Specs = new[] { "com.google.ads.mediation:unity:[4.20.1.0]", "com.unity3d.ads:unity-ads:[4.20.1]" } }
+            new Adapter { Folder = "UnityAds",        FileName = "UnityAdsMediationDependencies.xml",        Specs = new[] { "com.google.ads.mediation:unity:[4.20.1.0]", "com.unity3d.ads:unity-ads:[4.20.1]" } },
+            new Adapter { Folder = "InMobi",          FileName = "InMobiMediationDependencies.xml",          Specs = new[] { "com.google.ads.mediation:inmobi:[11.4.1.2]" } },
+            new Adapter { Folder = "DTExchange",      FileName = "DTExchangeMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:fyber:[8.4.7.1]" } },
+            new Adapter { Folder = "Moloco",          FileName = "MolocoMediationDependencies.xml",          Specs = new[] { "com.google.ads.mediation:moloco:[4.12.0.1]" } },
+            new Adapter { Folder = "IronSource",      FileName = "IronSourceMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:ironsource:[9.6.0.1]" } },
+            new Adapter { Folder = "Chartboost",      FileName = "ChartboostMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:chartboost:[9.14.1.0]" }, Repo = ChartboostRepo }
         };
 
         [MenuItem("Tools/AdsKit/Install Mediation Adapters", priority = 5)]
