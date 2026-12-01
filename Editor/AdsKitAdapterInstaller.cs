@@ -28,6 +28,7 @@ namespace NineDTech.AdsKit.Editor
 
         // InMobi, DT Exchange (Fyber), Moloco, ironSource, Chartboost added 2026-11-30 at the newest versions that
         // still sit on play-services-ads 25.4.0 (later AdMob adapters require 25.5.0).
+        // Meta Audience Network (SDK 6.22.0) added 2026-12-01 under the same rule.
         // ---- Version lock (verified 2026-10-14 against MAX 8.6.6 / applovin-sdk 13.6.4 and GMA Unity 11.5.0 / play-services-ads 25.4.0)
         private static readonly Adapter[] MaxAdapters =
         {
@@ -40,7 +41,8 @@ namespace NineDTech.AdsKit.Editor
             new Adapter { Folder = "Fyber",      Specs = new[] { "com.applovin.mediation:fyber-adapter:[8.4.7.0]" } },
             new Adapter { Folder = "Moloco",     Specs = new[] { "com.applovin.mediation:moloco-adapter:[4.12.0.0]" } },
             new Adapter { Folder = "IronSource", Specs = new[] { "com.applovin.mediation:ironsource-adapter:[9.6.0.0.1]" } },
-            new Adapter { Folder = "Chartboost", Specs = new[] { "com.applovin.mediation:chartboost-adapter:[9.14.1.1]" }, Repo = ChartboostRepo }
+            new Adapter { Folder = "Chartboost", Specs = new[] { "com.applovin.mediation:chartboost-adapter:[9.14.1.1]" }, Repo = ChartboostRepo },
+            new Adapter { Folder = "Facebook",   Specs = new[] { "com.applovin.mediation:facebook-adapter:[6.22.0.1]" } }
         };
 
         private static readonly Adapter[] AdMobAdapters =
@@ -54,7 +56,8 @@ namespace NineDTech.AdsKit.Editor
             new Adapter { Folder = "DTExchange",      FileName = "DTExchangeMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:fyber:[8.4.7.1]" } },
             new Adapter { Folder = "Moloco",          FileName = "MolocoMediationDependencies.xml",          Specs = new[] { "com.google.ads.mediation:moloco:[4.12.0.1]" } },
             new Adapter { Folder = "IronSource",      FileName = "IronSourceMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:ironsource:[9.6.0.1]" } },
-            new Adapter { Folder = "Chartboost",      FileName = "ChartboostMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:chartboost:[9.14.1.0]" }, Repo = ChartboostRepo }
+            new Adapter { Folder = "Chartboost",      FileName = "ChartboostMediationDependencies.xml",      Specs = new[] { "com.google.ads.mediation:chartboost:[9.14.1.0]" }, Repo = ChartboostRepo },
+            new Adapter { Folder = "MetaAudienceNetwork", FileName = "MetaAudienceNetworkMediationDependencies.xml", Specs = new[] { "com.google.ads.mediation:facebook:[6.22.0.1]" } }
         };
 
         [MenuItem("Tools/AdsKit/Install Mediation Adapters", priority = 5)]
