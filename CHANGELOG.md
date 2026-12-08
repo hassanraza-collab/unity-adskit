@@ -8,6 +8,9 @@ All notable changes to this package are documented here. Versions follow [Semant
 - **Five more mediation networks in Install Mediation Adapters**, on both MAX and AdMob with the same SDK version: InMobi 11.4.1, DT Exchange (Fyber) 8.4.7, Moloco 4.12.0, ironSource 9.6.0, Chartboost 9.14.1 (Chartboost Maven repo added). These are the newest adapters that stay on play-services-ads 25.4.0.
 - **Meta Audience Network in Install Mediation Adapters** (MAX `facebook-adapter` 6.22.0.1, AdMob `facebook` 6.22.0.1, SDK 6.22.0 on both).
 
+### Fixed
+- **Rewarded ads could finish as `open_timeout` and drop an earned reward (MAX).** MAX hands its opened / reward / closed callbacks to Unity on a frame after the app resumes, and on that first frame the 6 s open timer could run first. A show whose app paused after it began now gets another 6 s once the app is back before it counts as never opened.
+
 ## [0.7.1] - 2026-11-19
 ### Added
 - **Google Play in-app update for AppUpdate (Android).** New `app_update_config` field `update_ui`: `"custom"` (default, the game's popup) or `"google"` (Play In-App Updates: hard = immediate, soft = flexible download installed at the next `CanShowSoft` moment). The game's popup is the fallback when Play has no update or isn't available, the flow fails, or the player cancels a hard update. `PlayInAppUpdate` JNI bridge (no Unity plugin needed) and `Editor/AdsKitAppUpdateDependencies.xml` (`com.google.android.play:app-update:2.1.0`). `app_update_prompt` gains `ui` and the choices `failed` / `unavailable` / `install`.

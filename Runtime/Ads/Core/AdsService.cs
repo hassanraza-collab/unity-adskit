@@ -1223,6 +1223,7 @@ namespace NineDTech.AdsKit.Ads
                 Kind = kind;
                 OnReward = onReward;
                 OnDone = onDone;
+                KitRunner.PauseChanged += OnPauseChanged;
             }
 
             public void OnOpened(string network)
@@ -1256,15 +1257,34 @@ namespace NineDTech.AdsKit.Ads
                 });
             }
 
+            // The app paused after the show began: the ad covered it. MAX (and other SDKs that post their callbacks to
+            // their own main-thread queue) only hand over "opened" / "reward" / "closed" on a frame after the resume,
+            // and on that first frame this timer can run before them; failing then dropped earned rewards.
+            private bool _pausedSinceCheck;
+
+            private void OnPauseChanged(bool paused)
+            {
+                if (paused) _pausedSinceCheck = true;
+            }
+
             public void CheckOpenTimeout()
             {
-                if (!_opened && !_finished) Finish(false, "open_timeout");
+                if (_opened || _finished) return;
+                if (_pausedSinceCheck)
+                {
+                    // Give the queued SDK callbacks time to arrive; fail only if the app then stays in front with no open.
+                    _pausedSinceCheck = false;
+                    KitRunner.After(OpenTimeoutSec, CheckOpenTimeout);
+                    return;
+                }
+                Finish(false, "open_timeout");
             }
 
             private void Finish(bool shown, string error)
             {
                 if (_finished) return;
                 _finished = true;
+                KitRunner.PauseChanged -= OnPauseChanged;
                 _service.OnFullscreenFinished(this, shown, error);
             }
         }
