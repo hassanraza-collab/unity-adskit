@@ -3,6 +3,8 @@
 All notable changes to this package are documented here. Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-09
 ### Added
 - **`Attribution.TrackEvent(token, label)`.** Sends a plain Adjust event by token with no analytics event (queued until Adjust starts), for game-side rules such as once-per-player milestones and ad counters. `IAttributionProvider` gains `TrackEvent`.
 - **Five more mediation networks in Install Mediation Adapters**, on both MAX and AdMob with the same SDK version: InMobi 11.4.1, DT Exchange (Fyber) 8.4.7, Moloco 4.12.0, ironSource 9.6.0, Chartboost 9.14.1 (Chartboost Maven repo added). These are the newest adapters that stay on play-services-ads 25.4.0.
