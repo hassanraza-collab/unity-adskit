@@ -33,7 +33,8 @@ An exportable, ScriptableObject-driven ads and analytics package:
 - **Load serially, splash ad first.** Retry with exponential backoff 2–64 s, capped attempts, paused while offline.
 - **AdMob expiry:** interstitial and rewarded 1 h, app-open 4 h. Refresh at 55 / 235 min, only when needed. MAX manages expiry itself.
 - **Never `RaiseAdEventsOnUnityMainThread`.** Use our own dispatcher.
-- **AdMob arm:** Firebase logs `ad_impression` automatically, so don't log it manually. **MAX arm:** log it manually.
+- **Revenue must survive an app kill.** Full-screen ads pay while the game is paused, so anything queued for the main thread is lost if the player closes the app before it resumes. Paid impressions go through `RevenueJournal` (on disk until logged, replayed on the next launch). Don't bypass it.
+- **AdMob arm:** Firebase logs `ad_impression` automatically, so don't log it manually. **MAX arm:** log it manually, except for AdMob-network impressions (`AdsAnalyticsEvents.IsAdMobNetwork`), which the Google SDK already logs.
 - **Consent:** UMP before either SDK initializes.
 - **Android:** minSdk 24, target API 35 or higher.
 

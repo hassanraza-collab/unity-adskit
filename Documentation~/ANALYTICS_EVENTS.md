@@ -32,7 +32,7 @@
 | `rewarded_tap` | `placement` |
 | `rewarded_unavailable` | `placement`, `waited_sec` |
 | `ad_rewarded` | `placement` |
-| `ad_impression` | `ad_platform`, `ad_source`, `ad_format`, `ad_unit_name`, `currency`, `value`. Logged only when the SDK does not already log it for Firebase (MAX and the simulator yes, AdMob no). |
+| `ad_impression` | `ad_platform`, `ad_source`, `ad_format`, `ad_unit_name`, `currency`, `value`. Logged only when the SDK does not already log it for Firebase (MAX and the simulator yes, AdMob no). In the MAX arm, AdMob-network impressions (`Google AdMob`, `Google Bidding and Google AdMob`) are skipped too: the Google Mobile Ads SDK logs those itself. |
 | `adskit_impression` | the same as above + `placement`, `precision`. Logged for every provider, for a clean comparison in BigQuery. |
 | `ad_load_fail` | `placement` (= ad unit key), `ad_format`, `error`, `attempt`, `load_ms` (switch: `loading.log_load_failures`) |
 | `welcome_back_shown` | `placement` (= `app_open_resume`), `ad_format`. The Welcome Back screen opened on a return from the background. |

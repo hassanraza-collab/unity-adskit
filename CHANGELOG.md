@@ -4,6 +4,11 @@ All notable changes to this package are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-11
+### Fixed
+- **MAX ad revenue no longer lost when the player closes the app during an ad.** MAX pays while its full-screen ad covers the game, and the game is paused then, so the revenue waited in an in-memory queue for the next frame. Closing the app during or right after the ad lost it, from Firebase `ad_impression`, `adskit_impression`, Adjust and the revenue tiers. On Android in Dec 2026 this cost the MAX group about 30% of its impressions and 35–50% of its revenue in Firebase (AppLovin, Unity Ads), while the AdMob group, logged natively by Google, matched its console. Paid impressions that arrive off the main thread are now written to `persistentDataPath/adskit_revenue_journal.txt` first and removed once logged; any left over are logged on the next launch, before new ones.
+- **No double-counted AdMob revenue in Firebase on MAX.** When MAX serves an AdMob ad (`Google AdMob`, `Google Bidding and Google AdMob`), the Google Mobile Ads SDK already logs `ad_impression` to the linked Firebase app, so AdsKit no longer logs it again. `adskit_impression`, `Ads.RevenuePaid` (Adjust) and revenue tiers still see every impression. New `AdsAnalyticsEvents.IsAdMobNetwork`.
+
 ## [0.8.0] - 2026-12-09
 ### Added
 - **`Attribution.TrackEvent(token, label)`.** Sends a plain Adjust event by token with no analytics event (queued until Adjust starts), for game-side rules such as once-per-player milestones and ad counters. `IAttributionProvider` gains `TrackEvent`.

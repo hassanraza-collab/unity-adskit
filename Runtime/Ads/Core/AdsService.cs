@@ -150,6 +150,7 @@ namespace NineDTech.AdsKit.Ads
             _revenueTotal = double.TryParse(PlayerPrefs.GetString(RevenueTotalKey, "0"), NumberStyles.Float,
                 CultureInfo.InvariantCulture, out var total) ? total : 0;
             _revenueTier = PlayerPrefs.GetInt(RevenueTierKey, 0);
+            RevenueJournal.Init();
 
             KitAnalytics.AddCommonParams(AddMediationParam);
 
@@ -233,7 +234,15 @@ namespace NineDTech.AdsKit.Ads
                 KitLog.Error("Mediation provider '" + id + "' is not installed. Installed: " + string.Join(", ", MediationProviderRegistry.Ids));
                 return;
             }
-            _provider.RevenuePaid += e => KitRunner.Dispatch(() => OnRevenuePaid(e));
+            // Impressions a killed session paid for but never logged (the app was closed while a full-screen ad
+            // covered the paused game). Same provider: the A/B group is locked per install.
+            var pending = RevenueJournal.TakePending();
+            if (pending.Count > 0)
+            {
+                KitLog.Info("Logging " + pending.Count + " paid impression(s) left over from the last session");
+                foreach (var e in pending) OnRevenuePaid(e);
+            }
+            _provider.RevenuePaid += OnProviderRevenue;
             _provider.AdViewClicked += () => KitRunner.Dispatch(SuppressNextResume);
 
             var debug = Debug.isDebugBuild;
@@ -1026,6 +1035,25 @@ namespace NineDTech.AdsKit.Ads
             catch (Exception e) { Debug.LogException(e); }
         }
 
+        /// <summary>
+        /// Any thread. Off the main thread (MAX pays while its ad covers the paused game) the impression is written
+        /// to the journal first, so closing the app before the game resumes no longer loses it.
+        /// </summary>
+        private void OnProviderRevenue(AdRevenueEvent e)
+        {
+            if (KitRunner.IsMainThread)
+            {
+                OnRevenuePaid(e);
+                return;
+            }
+            var id = RevenueJournal.Append(e);
+            KitRunner.RunOnMainThread(() =>
+            {
+                try { OnRevenuePaid(e); }
+                finally { RevenueJournal.MarkDone(id); }
+            });
+        }
+
         private void OnRevenuePaid(AdRevenueEvent e)
         {
             var unitKey = e.AdUnitId;
@@ -1040,7 +1068,11 @@ namespace NineDTech.AdsKit.Ads
             var format = AdsAnalyticsEvents.FormatName(e.Format);
             var platform = AdsAnalyticsEvents.PlatformName(MediationId);
 
-            if (_provider != null && !_provider.AutoLogsFirebaseImpressions)
+            // AdMob ads served through MAX are already logged to Firebase by the Google Mobile Ads SDK: never count them twice.
+            var firebaseAutoLogged = MediationId == AdsIds.Max && AdsAnalyticsEvents.IsAdMobNetwork(e.Network);
+            if (firebaseAutoLogged)
+                KitLog.Info("ad_impression skipped (" + e.Network + "): Firebase logs AdMob impressions itself");
+            else if (_provider != null && !_provider.AutoLogsFirebaseImpressions)
                 KitAnalytics.Event(AdsAnalyticsEvents.Impression)
                     .Add("ad_platform", platform)
                     .Add("ad_source", e.Network ?? "")

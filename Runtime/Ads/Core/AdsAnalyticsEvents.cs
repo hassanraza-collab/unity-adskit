@@ -37,6 +37,14 @@ namespace NineDTech.AdsKit.Ads
             }
         }
 
+        /// <summary>
+        /// True for MAX network names of AdMob demand ("Google AdMob", "Google Bidding and Google AdMob").
+        /// The Google Mobile Ads SDK logs ad_impression to the linked Firebase app for these itself, even under MAX.
+        /// "Google Ad Manager" is not auto-logged, so it is not matched.
+        /// </summary>
+        public static bool IsAdMobNetwork(string network) =>
+            !string.IsNullOrEmpty(network) && network.IndexOf("AdMob", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
         public static string PlatformName(string mediation)
         {
             switch (mediation)
